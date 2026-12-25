@@ -1,0 +1,18 @@
+extends Control
+
+# The _ready() function runs automatically the exact second your menu opens.
+func _ready():
+	$"VBoxContainer/StartGame".pressed.connect(_on_start_button_pressed)
+	$"VBoxContainer/LoadGame".pressed.connect(_on_load_button_pressed)
+	$"VBoxContainer/Quit".pressed.connect(_on_quit_button_pressed)
+
+func _on_start_button_pressed():
+	# Change to your actual game level scene
+	get_tree().change_scene_to_file("res://Scenes/World.tscn")
+
+func _on_load_button_pressed():
+	# We will call our load function here later!
+	pass
+
+func _on_quit_button_pressed():
+	get_tree().quit() # Closes the game

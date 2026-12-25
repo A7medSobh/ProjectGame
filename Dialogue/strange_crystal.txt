@@ -1,0 +1,3 @@
+# Placeholder: the purple crystal near the start.
+> The crystal is warm. It hums when you get close.
+Hero: [wave]It sounds almost like...[/wave][pause=0.6] a voice.

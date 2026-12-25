@@ -1,0 +1,34 @@
+# HOW TO WRITE DIALOGUE
+#
+# Each conversation is one .txt file in this folder. One line = one text box.
+#
+#     Hero: Where am I?
+#     Old Bean: You fell a long way, little one.
+#     > The cave goes quiet.
+#
+# Name: text     someone speaks
+# > text         the narrator (centered, italic, no name)
+# # text         a note for yourself, never shown
+# empty lines    ignored
+#
+# EFFECTS inside the text
+#     [i]italic[/i]
+#     [color=#ff6b6b]red words[/color]
+#     [shake]scared[/shake]     [wave]dreamy[/wave]
+#     [pause=0.8]               waits 0.8 seconds, then keeps typing
+#
+# FACES
+# Put a square PNG in Dialogue/portraits, named after the speaker in small
+# letters, with _ for spaces:  "Old Bean" -> old_bean.png
+# No picture? The box just shows the name.
+#
+# NAME COLORS AND VOICES
+# Add the speaker to SPEAKERS at the top of Scripts/dialogue.gd.
+#
+# SHOWING IT IN THE GAME
+# 1. Drag Scenes/dialogue_trigger.tscn into your level and choose the file, or
+# 2. from any script:  await Dialogue.play("res://Dialogue/my_file.txt")
+#
+# WHEN YOU EXPORT THE GAME
+# In Project > Export > Resources, add  *.txt  to "Filters to export non-resource
+# files". Without it, the finished game has no dialogue.

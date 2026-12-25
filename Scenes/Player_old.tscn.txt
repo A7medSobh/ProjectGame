@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://b2euhm2il4agu"]
+
+[ext_resource type="Script" uid="uid://bfduruhe78pvw" path="res://Scripts/player.gd" id="1_52ee3"]
+[ext_resource type="Shader" uid="uid://u1svlvg5gpux" path="res://Scenes/Player.gdshader" id="2_miouo"]
+[ext_resource type="Texture2D" uid="uid://bvbvm6cvprkwq" path="res://asset/CharAnimation/idle/frame_8.png" id="5_x63xi"]
+[ext_resource type="Texture2D" uid="uid://bjs01c4e6cbgq" path="res://asset/CharRun/1000109023.png" id="22_c43xd"]
+[ext_resource type="Texture2D" uid="uid://dhxq2hmmletvq" path="res://asset/CharRun/frame_2.png" id="23_avx33"]
+[ext_resource type="Texture2D" uid="uid://dm1g05c1ppqbi" path="res://asset/CharRun/frame_3.png" id="24_rxg2u"]
+[ext_resource type="Texture2D" uid="uid://dw7wbxx6vu17f" path="res://asset/CharRun/frame_4.png" id="25_xixlo"]
+[ext_resource type="Script" uid="uid://2bt00lfo70ut" path="res://Scripts/health_component.gd" id="26_8flut"]
+[ext_resource type="Texture2D" uid="uid://d0n8uajypcd3a" path="res://asset/CharRun/frame_5.png" id="26_bfbt0"]
+[ext_resource type="Texture2D" uid="uid://yagdxwdecayj" path="res://asset/CharRun/frame_6.png" id="27_wosd6"]
+[ext_resource type="Texture2D" uid="uid://t7dyo0damd8q" path="res://asset/CharRun/frame_7.png" id="28_hkrn1"]
+[ext_resource type="Script" uid="uid://15bf48gjl2ys" path="res://Scenes/hit_reciever_component.gd" id="28_kih0c"]
+[ext_resource type="Script" uid="uid://cuvehop4xs5g5" path="res://Scenes/tile_hazard_collider.gd" id="29_lyrkg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70hv0"]
+size = Vector2(9, 20)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ixh5x"]
+shader = ExtResource("2_miouo")
+shader_parameter/rim_color = Color(1, 1, 0.9, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_size = 1.5
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_miouo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_x63xi")
+}],
+"loop": 1,
+"name": &"Fall",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_x63xi")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_x63xi")
+}],
+"loop": 1,
+"name": &"Jump",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_x63xi")
+}],
+"loop": 0,
+"name": &"Land",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_c43xd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_avx33")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_rxg2u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_xixlo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_bfbt0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_wosd6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_hkrn1")
+}],
+"loop": 1,
+"name": &"Move",
+"speed": 12.0
+}]
+
+[node name="player" type="CharacterBody2D" unique_id=2093127650]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(37, -12)
+script = ExtResource("1_52ee3")
+
+[node name="PlayerCollisionShape2D" type="CollisionShape2D" parent="." unique_id=918260039]
+position = Vector2(-81, -52)
+shape = SubResource("RectangleShape2D_70hv0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1270414076]
+material = SubResource("ShaderMaterial_ixh5x")
+position = Vector2(-80, -58.000004)
+scale = Vector2(0.065, 0.065)
+sprite_frames = SubResource("SpriteFrames_miouo")
+animation = &"Land"
+autoplay = "Move"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=608585949]
+script = ExtResource("26_8flut")
+
+[node name="HitReceiverComponent" type="Node" parent="." unique_id=1355713007 node_paths=PackedStringArray("body", "health_component", "animated_sprite")]
+script = ExtResource("28_kih0c")
+body = NodePath("..")
+health_component = NodePath("../HealthComponent")
+animated_sprite = NodePath("../AnimatedSprite2D")
+
+[node name="TileHazardCollider" type="Node" parent="." unique_id=974195604 node_paths=PackedStringArray("body", "health_component", "animated_sprite")]
+script = ExtResource("29_lyrkg")
+body = NodePath("..")
+health_component = NodePath("../HealthComponent")
+animated_sprite = NodePath("../AnimatedSprite2D")

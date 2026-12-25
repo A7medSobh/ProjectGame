@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/hud.gd" id="hud"]
+[ext_resource type="Script" path="res://Scripts/hud_bar.gd" id="bar"]
+[ext_resource type="Texture2D" path="res://asset/hero/portrait.png" id="hero"]
+
+[sub_resource type="StyleBoxFlat" id="Ring"]
+bg_color = Color(0.055, 0.06, 0.125, 0.95)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.6, 0.68, 0.95, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+corner_detail = 24
+shadow_color = Color(0.35, 0.3, 0.9, 0.35)
+shadow_size = 14
+
+[node name="HUD" type="CanvasLayer"]
+layer = 6
+script = ExtResource("hud")
+
+[node name="Panel" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 44.0
+offset_top = 36.0
+offset_right = 540.0
+offset_bottom = 150.0
+mouse_filter = 2
+
+[node name="HealthBar" type="Control" parent="Panel"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 108.0
+offset_top = 20.0
+offset_right = 488.0
+offset_bottom = 52.0
+mouse_filter = 2
+script = ExtResource("bar")
+pulse_on_last_part = true
+
+[node name="StaminaBar" type="Control" parent="Panel"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 112.0
+offset_top = 64.0
+offset_right = 382.0
+offset_bottom = 84.0
+mouse_filter = 2
+script = ExtResource("bar")
+gap = 7.0
+dark_color = Color(0.05, 0.3, 0.5, 1)
+bright_color = Color(0.2, 0.95, 1, 1)
+
+[node name="Portrait" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_right = 108.0
+offset_bottom = 108.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Ring")
+
+[node name="Face" type="TextureRect" parent="Panel/Portrait"]
+texture_filter = 4
+layout_mode = 0
+offset_left = 11.0
+offset_top = 9.0
+offset_right = 97.0
+offset_bottom = 95.0
+mouse_filter = 2
+texture = ExtResource("hero")
+expand_mode = 1
+stretch_mode = 5

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://b2euhm2il4agu"]
+
+[ext_resource type="Script" uid="uid://bfduruhe78pvw" path="res://Scripts/player.gd" id="1_52ee3"]
+[ext_resource type="Script" uid="uid://2bt00lfo70ut" path="res://Scripts/health_component.gd" id="26_8flut"]
+[ext_resource type="Script" uid="uid://15bf48gjl2ys" path="res://Scenes/hit_reciever_component.gd" id="28_kih0c"]
+[ext_resource type="Script" uid="uid://cuvehop4xs5g5" path="res://Scenes/tile_hazard_collider.gd" id="29_lyrkg"]
+[ext_resource type="SpriteFrames" path="res://asset/hero/attack_effect_frames.tres" id="attack_effect"]
+[ext_resource type="SpriteFrames" uid="uid://c2pn2sgmw3bi6" path="res://asset/hero/hero_frames.tres" id="hero_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70hv0"]
+size = Vector2(9, 20)
+
+[sub_resource type="RectangleShape2D" id="AttackShape"]
+size = Vector2(21, 15)
+
+[node name="player" type="CharacterBody2D" unique_id=2093127650]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(37, -12)
+script = ExtResource("1_52ee3")
+
+[node name="PlayerCollisionShape2D" type="CollisionShape2D" parent="." unique_id=918260039]
+position = Vector2(-81, -52)
+shape = SubResource("RectangleShape2D_70hv0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1270414076]
+light_mask = 2
+texture_filter = 4
+position = Vector2(-81, -65.2)
+scale = Vector2(0.1, 0.1)
+sprite_frames = ExtResource("hero_frames")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="AttackEffect" type="AnimatedSprite2D" parent="." unique_id=950845564]
+visible = false
+light_mask = 2
+z_index = 1
+texture_filter = 4
+position = Vector2(-66, -56.8)
+scale = Vector2(0.1, 0.1)
+sprite_frames = ExtResource("attack_effect")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=1591440831]
+position = Vector2(-66.5, -54.5)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1250564474]
+shape = SubResource("AttackShape")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=608585949]
+script = ExtResource("26_8flut")
+
+[node name="HitReceiverComponent" type="Node" parent="." unique_id=1355713007 node_paths=PackedStringArray("body", "health_component", "animated_sprite")]
+script = ExtResource("28_kih0c")
+body = NodePath("..")
+health_component = NodePath("../HealthComponent")
+animated_sprite = NodePath("../AnimatedSprite2D")
+
+[node name="TileHazardCollider" type="Node" parent="." unique_id=974195604 node_paths=PackedStringArray("body", "health_component", "animated_sprite")]
+script = ExtResource("29_lyrkg")
+body = NodePath("..")
+health_component = NodePath("../HealthComponent")
+animated_sprite = NodePath("../AnimatedSprite2D")

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://2aptj56i248"]
+
+[ext_resource type="Script" uid="uid://c4ne4cxgtapmh" path="res://Scripts/health_bar.gd" id="1_78m4n"]
+
+[sub_resource type="Gradient" id="Gradient_dl3mn"]
+offsets = PackedFloat32Array(0.15957446, 0.5, 0.7, 1)
+colors = PackedColorArray(0.2901961, 0.11372549, 0.050980393, 1, 0.6449069, 0.078933656, 0.03772455, 1, 0.8059833, 0.06313446, 0.031704992, 1, 0.99961776, 0.044141814, 0.02446871, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_m34ix"]
+gradient = SubResource("Gradient_dl3mn")
+
+[node name="HealthBar" type="TextureProgressBar" unique_id=1623546562]
+offset_left = 118.0
+offset_top = 86.0
+offset_right = 184.0
+offset_bottom = 95.0
+value = 100.0
+nine_patch_stretch = true
+texture_progress = SubResource("GradientTexture1D_m34ix")
+script = ExtResource("1_78m4n")

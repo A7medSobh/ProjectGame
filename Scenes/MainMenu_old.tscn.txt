@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://do72aehpr0wgw"]
+
+[ext_resource type="Script" uid="uid://defyhyv077mo5" path="res://Scripts/main_menu.gd" id="1_tt5f1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tt5f1"]
+bg_color = Color(0.14901961, 0.5372549, 0.67058825, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 20
+shadow_color = Color(0.07177583, 0.46898502, 1, 0.6)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xim88"]
+bg_color = Color(0, 0.24256575, 0.37765807, 1)
+shadow_color = Color(0.4110292, 0.62495893, 0.99264365, 0.6)
+
+[sub_resource type="Theme" id="Theme_tt5f1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_853f1"]
+bg_color = Color(0.14901961, 0.5372549, 0.67058825, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_koqhg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cmrfp"]
+bg_color = Color(0, 0.24313726, 0.3764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_df05h"]
+bg_color = Color(0.14901961, 0.5372549, 0.67058825, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_loo7a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_if7li"]
+bg_color = Color(0, 0.24313726, 0.3764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8um5k"]
+bg_color = Color(0.14901961, 0.5372549, 0.67058825, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rrcx7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fh7cp"]
+bg_color = Color(0, 0.24313726, 0.3764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8saeu"]
+bg_color = Color(0.14901961, 0.5372549, 0.67058825, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8e205"]
+bg_color = Color(0, 0.24313726, 0.3764706, 1)
+
+[sub_resource type="FontFile" id="FontFile_tt5f1"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/120/0/ascent = 0.0
+cache/0/120/0/descent = 0.0
+cache/0/120/0/underline_position = 0.0
+cache/0/120/0/underline_thickness = 0.0
+cache/0/120/0/scale = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ghw46"]
+bg_color = Color(0.0011192407, 0.14962643, 0.2637117, 1)
+border_color = Color(0, 0.85490197, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_color = Color(0, 0.20784314, 0.32156864, 0.81960785)
+shadow_size = 24
+
+[node name="MainMenu" type="Control" unique_id=1498004369]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tt5f1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1482303687]
+layout_mode = 0
+offset_right = 1923.0
+offset_bottom = 650.0
+mouse_filter = 2
+color = Color(0.008130668, 0.0671873, 0.13671184, 0.9764706)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=166479492]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 0
+offset_left = 700.0
+offset_top = 400.0
+offset_right = 1100.0
+offset_bottom = 550.0
+
+[node name="StartGame" type="Button" parent="VBoxContainer" unique_id=963390156]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_disabled_color = Color(0.20581901, 0.9999998, 0.93295956, 0.5019608)
+theme_override_colors/icon_normal_color = Color(0.3135485, 0.033783212, 3.6098065e-08, 1)
+theme_override_colors/icon_focus_color = Color(0.60710186, 0.00027319015, 0.60788715, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_tt5f1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xim88")
+text = "START GAME"
+
+[node name="LoadGame" type="Button" parent="VBoxContainer" unique_id=1044381852]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_tt5f1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_853f1")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_koqhg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cmrfp")
+text = "LOAD GAME"
+
+[node name="Settings" type="Button" parent="VBoxContainer" unique_id=516570711]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_df05h")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_loo7a")
+theme_override_styles/hover = SubResource("StyleBoxFlat_if7li")
+text = "SETTINGS"
+
+[node name="Credits" type="Button" parent="VBoxContainer" unique_id=664560458]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_8um5k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rrcx7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fh7cp")
+text = "CREDITS"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1049515857]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_8saeu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8e205")
+text = "QUIT"
+
+[node name="Label" type="Label" parent="." unique_id=1347708463]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 28.0
+offset_right = 881.0
+offset_bottom = 353.0
+theme_override_fonts/font = SubResource("FontFile_tt5f1")
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = SubResource("StyleBoxFlat_ghw46")
+text = "PROJECT 
+  GAME"
+
+[connection signal="pressed" from="VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]

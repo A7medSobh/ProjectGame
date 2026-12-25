@@ -1,0 +1,4 @@
+# Placeholder lines, played right after he wakes up. Write your own story here.
+Hero: Ugh...[pause=0.5] my head.
+Hero: Where am I? I don't remember [i]any[/i] of this.
+Hero: There's light further in. I should keep moving.
